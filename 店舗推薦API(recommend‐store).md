@@ -1,49 +1,86 @@
 ## /recommend-store
 ### 概要
-* 駅を指定しておすすめの店舗情報(最大10件)と、店舗の代表飲み物情報を返却する
-  * 正確には、指定された駅からの距離が一定範囲にある店舗のうち、代表飲み物代金が小さい店舗を最大10件返却する
+* 駅を指定して検索を行い、おすすめの店舗情報および店舗の最寄り駅等の情報を返却する
+  * 返却する件数は最大100件
+* INPUTのパラメタで店舗にフィルタをかけ、残った店舗を評価(☆)の降順で返却している
+  * 返却する際の並び順は今後よりよいものにする予定
 ### INPUT
 * `station_id`: [必須] 検索対象の駅ID。複数指定する場合はハイフン `-` でつなぐ。
-* `genre_code` : [任意] 対象とするジャンルコード。複数指定する場合はハイフン `-` でつなぐ。
-* `max_budget` : [任意] 予算上限
+* `budget` : [任意] 予算上限
 * `min_comment_num` : [任意] コメント数下限
 * `min_save_num` : [任意] 保存数下限
 * `max_transit_time_minute` : [任意] 各駅からの所要時間の上限
 * `free_word` : [任意] フリーワード検索。店舗概要等に指定されたワードが含まれる店舗のみ返却する。
 * `min_rate` : [任意] 評価(☆)数の下限
+* （今後追加予定）`genre_code` : [任意] 対象とするジャンルコード。複数指定する場合はハイフン `-` でつなぐ。
 ### OUTPUT
 * 省略。必要になったら記載する。
 ### サンプル入出力
-`/recommend-store?station_id=00005767&search_radius=500`
+`/recommend-store?station_id=00007820-00009451-00000813&nearest_station_distance_limit=1000&budget=5000&min_comment_num=10&max_transit_time_minute=40&min_rate=3.3`
 ```
 {
-  "station_info": {
-    "id": "00005767",
-    "name": "大門(東京都)",
-    "coord": "35.656658,139.755934",
-    "kana": "だいもん"
+  "search_conditions": {
+    "station_list": [
+      {
+        "id": "00007820",
+        "name": "表参道"
+      },
+      {
+        "id": "00009451",
+        "name": "流山セントラルパーク"
+      },
+      {
+        "id": "00000813",
+        "name": "押上[スカイツリー前]"
+      }
+    ],
+    "nearest_station_distance_limit": 1000,
+    "genre_code_list": [],
+    "budget": 5000,
+    "min_comment_num": 10,
+    "min_save_num": 0,
+    "max_transit_time_minute": 40,
+    "free_word": "",
+    "min_rate": 3.3
   },
-  "search_radius": 500,
-  "recommend_store_list": [
+  "search_result": [
     {
-      "id": 1184,
-      "store_name": "ホルモン焼肉 キラク",
-      "genre": "焼肉、ホルモン、居酒屋",
-      "description": "六本木のスーパーネギタン塩が浜松町価格！",
-      "area": "浜松町駅 172m",
-      "rate": "3.07",
-      "coord": "35.65408613872983,139.75562178411784",
-      "comment_num": "14",
-      "save_num": "325",
-      "dinner_budget": "￥3000～￥3999",
-      "lunch_budget": "￥1000～￥1999",
-      "url": "https://tabelog.com/tokyo/A1314/A131401/13259035/",
-      "represent_drink": {
-        "drink_name": "スーパードライ　小",
-        "price": "480円",
-        "extra_info": "",
-        "genre_name": "ビール"
+      "nearest_station_id": "00004464",
+      "nearest_station_name": "神田(東京都)",
+      "transit_time": {
+        "00007820": 20.0,
+        "00009451": 39.0,
+        "00000813": 22.0
+      },
+      "store_detail": {
+        "id": "852",
+        "name": "神田 タンだけ",
+        "genre": "焼肉、牛タン、居酒屋",
+        "description": "専門店ならではの牛タンコースを贅沢に満喫",
+        "area": "神田駅 238m",
+        "rate": 3.5,
+        "coord": "35.69076993871082,139.76916578447887",
+        "comment_num": 14,
+        "save_num": 325,
+        "dinner_budget_lower_limit": 3000,
+        "dinner_budget_upper_limit": 3999,
+        "lunch_budget_lower_limit": 1000,
+        "lunch_budget_upper_limit": 1999,
+        "url": "https://tabelog.com/tokyo/A1310/A131002/13272024/",
+        "represent_drink": {
+          "name": "生ビールグラス",
+          "price": "550",
+          "extra_info": "",
+          "genre_name": "ビール"
+        }
       }
     },
 ...
+
+### 備考1
+* 各店舗から直線距離が最も近い駅をその駅の最寄り駅と定義し、各人はその駅で降りて店舗に向かう想定でアルゴリズムを組んでいる
+* この前提は現実的ではないことがある
+  * 例えば下記のようなパターンの場合、人Aは店舗最寄り駅で降りるが人Bは最寄駅ではない駅で降りることが想定される
+### 備考2
+
 ```
