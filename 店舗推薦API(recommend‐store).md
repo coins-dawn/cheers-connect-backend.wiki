@@ -16,7 +16,7 @@
 ### OUTPUT
 * 省略。必要になったら記載する。
 ### サンプル入出力
-`/recommend-store?station_id=00007820-00009451-00000813&nearest_station_distance_limit=1000&budget=5000&min_comment_num=10&max_transit_time_minute=40&min_rate=3.3`
+`http://127.0.0.1:5001/cheers-connect-db-sandbox/us-central1/execute/recommend-store?station_id=00007820-00009451-00000813&nearest_station_distance_limit=1000&budget=5000&min_comment_num=10&max_transit_time_minute=40&min_rate=3.3&genre_code=12-43-94`
 ```
 {
   "search_conditions": {
@@ -35,7 +35,20 @@
       }
     ],
     "nearest_station_distance_limit": 1000,
-    "genre_code_list": [],
+    "genre_code_list": [
+      {
+        "code": "12",
+        "name": "イタリアン"
+      },
+      {
+        "code": "43",
+        "name": "居酒屋"
+      },
+      {
+        "code": "94",
+        "name": "焼き鳥"
+      }
+    ],
     "budget": 5000,
     "min_comment_num": 10,
     "min_save_num": 0,
@@ -55,7 +68,11 @@
       "store_detail": {
         "id": "852",
         "name": "神田 タンだけ",
-        "genre": "焼肉、牛タン、居酒屋",
+        "genre": [
+          "焼肉",
+          "牛タン",
+          "居酒屋"
+        ],
         "description": "専門店ならではの牛タンコースを贅沢に満喫",
         "area": "神田駅 238m",
         "rate": 3.5,
@@ -72,6 +89,41 @@
           "price": "550",
           "extra_info": "",
           "genre_name": "ビール"
+        }
+      }
+    },
+    {
+      "nearest_station_id": "00004464",
+      "nearest_station_name": "神田(東京都)",
+      "transit_time": {
+        "00007820": 20.0,
+        "00009451": 39.0,
+        "00000813": 22.0
+      },
+      "store_detail": {
+        "id": "856",
+        "name": "神田焼肉 俺の肉 本店",
+        "genre": [
+          "焼肉",
+          "ホルモン",
+          "居酒屋"
+        ],
+        "description": "A5ランク黒毛和牛・赤身焼肉専門店",
+        "area": "神田駅 147m",
+        "rate": 3.47,
+        "coord": "35.691723138710366,139.76962458448816",
+        "comment_num": 14,
+        "save_num": 325,
+        "dinner_budget_lower_limit": 3000,
+        "dinner_budget_upper_limit": 3999,
+        "lunch_budget_lower_limit": 1000,
+        "lunch_budget_upper_limit": 1999,
+        "url": "https://tabelog.com/tokyo/A1310/A131002/13078598/",
+        "represent_drink": {
+          "name": "中ジョッキ350ml",
+          "price": "627",
+          "extra_info": "",
+          "genre_name": "キリン一番搾り生ビール"
         }
       }
     },
