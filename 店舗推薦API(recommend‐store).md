@@ -58,13 +58,6 @@
   },
   "search_result": [
     {
-      "nearest_station_id": "00004464",
-      "nearest_station_name": "神田(東京都)",
-      "transit_time": {
-        "00007820": 20.0,
-        "00009451": 39.0,
-        "00000813": 22.0
-      },
       "store_detail": {
         "id": "852",
         "name": "神田 タンだけ",
@@ -90,16 +83,19 @@
           "extra_info": "",
           "genre_name": "ビール"
         }
-      }
-    },
-    {
-      "nearest_station_id": "00004464",
-      "nearest_station_name": "神田(東京都)",
+      },
       "transit_time": {
         "00007820": 20.0,
         "00009451": 39.0,
         "00000813": 22.0
       },
+      "nearest_station": {
+        "id": "00004464",
+        "name": "神田(東京都)",
+        "distance_m": 214
+      }
+    },
+    {
       "store_detail": {
         "id": "856",
         "name": "神田焼肉 俺の肉 本店",
@@ -125,6 +121,16 @@
           "extra_info": "",
           "genre_name": "キリン一番搾り生ビール"
         }
+      },
+      "transit_time": {
+        "00007820": 20.0,
+        "00009451": 39.0,
+        "00000813": 22.0
+      },
+      "nearest_station": {
+        "id": "00004464",
+        "name": "神田(東京都)",
+        "distance_m": 128
       }
     },
 ...
