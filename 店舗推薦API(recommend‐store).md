@@ -38,15 +38,15 @@
     "genre_code_list": [
       {
         "code": "12",
-        "name": "イタリアン"
+        "name": "食堂"
       },
       {
         "code": "43",
-        "name": "居酒屋"
+        "name": "インド料理"
       },
       {
         "code": "94",
-        "name": "焼き鳥"
+        "name": "フレンチ"
       }
     ],
     "budget": 5000,
@@ -59,30 +59,21 @@
   "search_result": [
     {
       "store_detail": {
-        "id": "852",
-        "name": "神田 タンだけ",
+        "id": 13036906,
+        "name": "葡萄舎",
         "genre": [
-          "焼肉",
-          "牛タン",
+          "インドカレー",
           "居酒屋"
         ],
-        "description": "専門店ならではの牛タンコースを贅沢に満喫",
-        "area": "神田駅 238m",
-        "rate": 3.5,
-        "coord": "35.69076993871082,139.76916578447887",
-        "comment_num": 14,
-        "save_num": 325,
-        "dinner_budget_lower_limit": 3000,
-        "dinner_budget_upper_limit": 3999,
-        "lunch_budget_lower_limit": 1000,
-        "lunch_budget_upper_limit": 1999,
-        "url": "https://tabelog.com/tokyo/A1310/A131002/13272024/",
-        "represent_drink": {
-          "name": "生ビールグラス",
-          "price": "550",
-          "extra_info": "",
-          "genre_name": "ビール"
-        }
+        "description": "",
+        "area": "神田駅 261m",
+        "rate": 3.78,
+        "coord": "35.68984873871192,139.77079178446843",
+        "comment_num": 593,
+        "save_num": 32806,
+        "dinner_budget_lower_limit": 4000,
+        "dinner_budget_upper_limit": 4999,
+        "url": "https://tabelog.com/tokyo/A1310/A131002/13036906/"
       },
       "transit_time": {
         "00007820": 20.0,
@@ -92,45 +83,37 @@
       "nearest_station": {
         "id": "00004464",
         "name": "神田(東京都)",
-        "distance_m": 214
+        "distance_m": 237
       }
     },
     {
       "store_detail": {
-        "id": "856",
-        "name": "神田焼肉 俺の肉 本店",
+        "id": 13104793,
+        "name": "麺 やまらぁ",
         "genre": [
-          "焼肉",
-          "ホルモン",
+          "ラーメン",
+          "つけ麺",
           "居酒屋"
         ],
-        "description": "A5ランク黒毛和牛・赤身焼肉専門店",
-        "area": "神田駅 147m",
-        "rate": 3.47,
-        "coord": "35.691723138710366,139.76962458448816",
-        "comment_num": 14,
-        "save_num": 325,
-        "dinner_budget_lower_limit": 3000,
-        "dinner_budget_upper_limit": 3999,
-        "lunch_budget_lower_limit": 1000,
-        "lunch_budget_upper_limit": 1999,
-        "url": "https://tabelog.com/tokyo/A1310/A131002/13078598/",
-        "represent_drink": {
-          "name": "中ジョッキ350ml",
-          "price": "627",
-          "extra_info": "",
-          "genre_name": "キリン一番搾り生ビール"
-        }
+        "description": "",
+        "area": "人形町駅 238m",
+        "rate": 3.72,
+        "coord": "35.6868875387183,139.7848983844286",
+        "comment_num": 720,
+        "save_num": 23861,
+        "dinner_budget_lower_limit": 1000,
+        "dinner_budget_upper_limit": 1999,
+        "url": "https://tabelog.com/tokyo/A1302/A130204/13104793/"
       },
       "transit_time": {
-        "00007820": 20.0,
-        "00009451": 39.0,
-        "00000813": 22.0
+        "00007820": 27.0,
+        "00009451": 40.0,
+        "00000813": 10.0
       },
       "nearest_station": {
-        "id": "00004464",
-        "name": "神田(東京都)",
-        "distance_m": 128
+        "id": "00004492",
+        "name": "人形町",
+        "distance_m": 230
       }
     },
 ...
