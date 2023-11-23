@@ -13,6 +13,10 @@
 * `free_word` : [任意] フリーワード検索。店舗概要等に指定されたワードが含まれる店舗のみ返却する。
 * `min_rate` : [任意] 評価(☆)数の下限
 * `genre_code` : [任意] 対象とするジャンルコード。複数指定する場合はハイフン `-` でつなぐ。
+* `store_sort_priority`: [任意]上記までのフィルタをかけて残った店舗を、どの優先度で出力するかの指定。下記のいずれかを指定可能。
+  * `balance`：店舗の良さと、集合駅の良さのバランスをとる
+  * `gather_station`： 集合駅の良さ（平均移動時間、出発駅ごとの所要時間の偏りの小ささ）を優先
+  * `store`：店舗の良さ（現状、店舗の評価(☆)のみ）を優先
 ### OUTPUT
 * 省略。必要になったら記載する。
 ### サンプル入出力
@@ -37,16 +41,16 @@
     "nearest_station_distance_limit": 1000,
     "genre_code_list": [
       {
-        "code": "12",
-        "name": "食堂"
+        "code": "1",
+        "name": "海鮮"
       },
       {
-        "code": "43",
-        "name": "インド料理"
+        "code": "3",
+        "name": "日本料理"
       },
       {
-        "code": "94",
-        "name": "フレンチ"
+        "code": "17",
+        "name": "もつ鍋"
       }
     ],
     "budget": 5000,
@@ -54,67 +58,72 @@
     "min_save_num": 0,
     "max_transit_time_minute": 40,
     "free_word": "",
-    "min_rate": 3.3
+    "min_rate": 3.3,
+    "store_sort_priority": "BALANCE"
   },
   "search_result": [
     {
       "store_detail": {
-        "id": 13036906,
-        "name": "葡萄舎",
+        "id": 13141552,
+        "name": "是屋",
         "genre": [
-          "インドカレー",
-          "居酒屋"
+          "居酒屋",
+          "創作料理",
+          "海鮮"
         ],
         "description": "",
-        "area": "神田駅 261m",
-        "rate": 3.78,
-        "coord": "35.68984873871192,139.77079178446843",
-        "comment_num": 593,
-        "save_num": 32806,
+        "area": "北千住駅 343m",
+        "rate": 3.54,
+        "coord": "35.74632703868734,139.80618488501412",
+        "comment_num": 230,
+        "save_num": 22857,
         "dinner_budget_lower_limit": 4000,
         "dinner_budget_upper_limit": 4999,
-        "url": "https://tabelog.com/tokyo/A1310/A131002/13036906/"
+        "url": "https://tabelog.com/tokyo/A1324/A132402/13141552/"
       },
       "transit_time": {
-        "00007820": 20.0,
-        "00009451": 39.0,
-        "00000813": 22.0
+        "00007820": 30.0,
+        "00009451": 16.0,
+        "00000813": 18.0
       },
       "nearest_station": {
-        "id": "00004464",
-        "name": "神田(東京都)",
-        "distance_m": 237
-      }
+        "id": "00008355",
+        "name": "北千住",
+        "distance_m": 400
+      },
+      "store_score": 27,
+      "gather_station_score": 31
     },
     {
       "store_detail": {
-        "id": 13104793,
-        "name": "麺 やまらぁ",
+        "id": 13164810,
+        "name": "凛",
         "genre": [
-          "ラーメン",
-          "つけ麺",
+          "日本料理",
           "居酒屋"
         ],
-        "description": "",
-        "area": "人形町駅 238m",
-        "rate": 3.72,
-        "coord": "35.6868875387183,139.7848983844286",
-        "comment_num": 720,
-        "save_num": 23861,
-        "dinner_budget_lower_limit": 1000,
-        "dinner_budget_upper_limit": 1999,
-        "url": "https://tabelog.com/tokyo/A1302/A130204/13104793/"
+        "description": "下町・北千住に凛と佇む和食店。カウンター席で楽しむのは大切な方との時間と趣ある和の贅沢",
+        "area": "北千住駅 311m",
+        "rate": 3.54,
+        "coord": "35.746540138687074,139.80578978501651",
+        "comment_num": 86,
+        "save_num": 9832,
+        "dinner_budget_lower_limit": 5000,
+        "dinner_budget_upper_limit": 5999,
+        "url": "https://tabelog.com/tokyo/A1324/A132402/13164810/"
       },
       "transit_time": {
-        "00007820": 27.0,
-        "00009451": 40.0,
-        "00000813": 10.0
+        "00007820": 30.0,
+        "00009451": 16.0,
+        "00000813": 18.0
       },
       "nearest_station": {
-        "id": "00004492",
-        "name": "人形町",
-        "distance_m": 230
-      }
+        "id": "00008355",
+        "name": "北千住",
+        "distance_m": 367
+      },
+      "store_score": 27,
+      "gather_station_score": 31
     },
 ...
 ```
@@ -132,3 +141,6 @@
 * この挙動は意図せず生まれたものだが、仕様としては妥当感がある気もする
   * ユーザが「大宮から電車に乗る」と指定しているのに大宮の店舗に案内するのは微妙なはず（？）
 * 修正した方がよさそうであれば修正します
+
+### 備考3
+* 
